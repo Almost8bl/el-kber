@@ -1,0 +1,59 @@
+:root {
+  /* Palette — Sumi Ink, Imperial Cinnabar & Warm Parchment */
+  --ink-void: #080708;
+  --ink-surface: #110d0e;
+  --ink-elevated: #171113;
+
+  --cinnabar-deep: #4c060b;
+  --cinnabar-core: #8f0e16;
+  --cinnabar-rich: #b91620;
+  --cinnabar-edge: #d12630;
+
+  --parchment: #ece5dd;
+  --parchment-soft: #b9aea6;
+  --parchment-muted: #7b706c;
+
+  --hairline: rgba(236, 229, 221, 0.11);
+  --hairline-crimson: rgba(185, 22, 32, 0.42);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ar: 'Cairo', sans-serif;
+
+  /* Choreographed Motion Curves */
+  --ease-silk: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--ink-void);
+  color: var(--parchment);
+  font-family: var(--font-ar);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lock scroll cleanly while intro plays */
+html[data-intro="play"] body {
+  overflow: hidden;
+}
+
+/* Instant zero-flicker bypass when returning within an active session */
+html[data-intro="skip"] #kb-intro {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

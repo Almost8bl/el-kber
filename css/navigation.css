@@ -1,0 +1,484 @@
+/* =========================================================
+   NON-TRADITIONAL NAVIGATION — ARCHITECTURAL RIGHT SPINE
+   No top horizontal navbar. Navigation lives inside the composition.
+========================================================= */
+.kb-spine {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--spine-w);
+  z-index: 500;
+  background-color: var(--ink-void);
+  border-left: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 22px;
+  user-select: none;
+}
+
+/* Miniature Crimson Lacquer Seal — Home Anchor */
+.spine-seal {
+  width: 38px;
+  height: 48px;
+  background: linear-gradient(160deg, var(--cinnabar-rich), var(--cinnabar-deep));
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  position: relative;
+  box-shadow: inset 0 0 0 1px rgba(10, 4, 5, 0.35);
+  transition: transform 0.45s var(--ease-expo), filter 0.35s ease;
+}
+
+.spine-seal:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.spine-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* Center Trigger — Hairlines + Vertical Chapter Label */
+.spine-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 10px;
+  color: var(--bone);
+  position: relative;
+}
+
+.spine-bars {
+  width: 24px;
+  height: 12px;
+  position: relative;
+  display: block;
+}
+
+.spine-bars span {
+  position: absolute;
+  right: 0;
+  height: 1px;
+  background-color: var(--bone);
+  transition:
+    transform 0.45s var(--ease-expo),
+    width 0.35s var(--ease-expo),
+    background-color 0.3s ease;
+}
+
+.spine-bars span:first-child {
+  top: 2px;
+  width: 24px;
+}
+
+.spine-bars span:last-child {
+  bottom: 2px;
+  width: 15px;
+  background-color: var(--cinnabar-bright);
+}
+
+.spine-trigger:hover .spine-bars span:last-child {
+  width: 24px;
+}
+
+html.curtain-open .spine-bars span:first-child {
+  transform: translateY(4px) rotate(45deg);
+  width: 22px;
+}
+
+html.curtain-open .spine-bars span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+  width: 22px;
+  background-color: var(--bone);
+}
+
+.spine-chapter-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.spine-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--cinnabar-bright);
+  letter-spacing: 0.14em;
+}
+
+.spine-label {
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--bone-soft);
+  transition: color 0.25s ease;
+}
+
+.spine-trigger:hover .spine-label {
+  color: var(--bone);
+}
+
+/* Bottom Section — Live Scroll Thread + Gate Shortcut */
+.spine-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.spine-progress-track {
+  width: 1px;
+  height: 58px;
+  background-color: var(--hairline);
+  position: relative;
+  overflow: hidden;
+}
+
+.spine-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background-color: var(--cinnabar-bright);
+  transition: height 0.1s linear;
+}
+
+.spine-gate-link {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bone-soft);
+  padding: 6px 4px;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.spine-gate-link::before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin: 0 auto 7px;
+  background-color: var(--cinnabar-bright);
+  opacity: 0.85;
+  transition: transform 0.3s var(--ease-expo);
+}
+
+.spine-gate-link:hover {
+  color: var(--bone);
+}
+
+.spine-gate-link:hover::before {
+  transform: scale(1.4);
+}
+
+/* =========================================================
+   EDITORIAL INDEX CURTAIN (Full-Viewport Interactive Menu)
+========================================================= */
+.kb-curtain {
+  position: fixed;
+  inset: 0;
+  right: var(--spine-w);
+  z-index: 480;
+  background-color: var(--ink-deep);
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  transition: clip-path 0.78s var(--ease-silk);
+}
+
+html.curtain-open .kb-curtain {
+  clip-path: inset(0 0 0 0);
+  pointer-events: auto;
+}
+
+.curtain-chapters {
+  padding: clamp(32px, 6vh, 68px) clamp(28px, 5vw, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 1px solid var(--hairline);
+  overflow-y: auto;
+}
+
+.curtain-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  color: var(--bone-muted);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.curtain-list {
+  list-style: none;
+  margin: auto 0;
+  padding: 24px 0;
+}
+
+.curtain-list:hover .curtain-item {
+  opacity: 0.26;
+}
+
+.curtain-list:hover .curtain-item:hover {
+  opacity: 1;
+}
+
+.curtain-item {
+  border-bottom: 1px solid var(--hairline);
+  transition: opacity 0.32s ease;
+}
+
+.curtain-item:first-child {
+  border-top: 1px solid var(--hairline);
+}
+
+.curtain-link {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: clamp(14px, 2.3vh, 22px) 0;
+  transition: transform 0.45s var(--ease-expo);
+}
+
+.curtain-link:hover {
+  transform: translateX(-10px);
+}
+
+.curtain-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--bone-muted);
+  transition: color 0.25s ease;
+}
+
+.curtain-link:hover .curtain-idx,
+.curtain-link.is-active .curtain-idx {
+  color: var(--cinnabar-bright);
+}
+
+.curtain-title {
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--bone);
+}
+
+.curtain-link.is-active .curtain-title {
+  color: var(--bone);
+}
+
+.curtain-sub {
+  font-size: 12px;
+  color: var(--bone-muted);
+  font-weight: 400;
+}
+
+.curtain-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  color: var(--bone-muted);
+}
+
+.curtain-replay-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--bone-soft);
+  font-size: 12px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--hairline-strong);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.curtain-replay-btn:hover {
+  color: var(--bone);
+  border-bottom-color: var(--cinnabar-bright);
+}
+
+/* Left Editorial Preview Column inside Curtain */
+.curtain-preview {
+  position: relative;
+  padding: clamp(32px, 6vh, 68px) clamp(28px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--ink-void);
+  overflow: hidden;
+}
+
+.curtain-preview-plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background-color: var(--ink-surface);
+}
+
+.curtain-preview-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.55) contrast(1.1) brightness(0.76);
+  transition: transform 0.9s var(--ease-expo), filter 0.6s ease;
+}
+
+.curtain-preview-plate:hover img {
+  transform: scale(1.04);
+  filter: grayscale(0.15) contrast(1.12) brightness(0.86);
+}
+
+.curtain-preview-stamp {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  background-color: var(--ink-void);
+  border: 1px solid var(--hairline-red);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--bone-soft);
+}
+
+.curtain-quote-block {
+  padding-top: 28px;
+}
+
+.curtain-quote-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--cinnabar-bright);
+  margin-bottom: 12px;
+}
+
+.curtain-quote-text {
+  font-family: var(--font-literary);
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.55;
+  color: var(--bone);
+  min-height: 88px;
+  transition: opacity 0.28s ease;
+}
+
+.curtain-meta-foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--bone-muted);
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+/* =========================================================
+   PAGE TRANSITION VEIL
+========================================================= */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background-color: var(--ink-void);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-silk);
+}
+
+.page-veil.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =========================================================
+   MOBILE ARCHITECTURAL DOCK (<= 920px, Still Zero Top Navbar)
+========================================================= */
+@media (max-width: 920px) {
+  .kb-spine {
+    top: auto;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 66px;
+    flex-direction: row;
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+    padding: 0 18px;
+  }
+
+  .spine-seal {
+    width: 34px;
+    height: 42px;
+  }
+
+  .spine-trigger {
+    flex-direction: row;
+    gap: 14px;
+    padding: 10px 14px;
+  }
+
+  .spine-chapter-meta {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .spine-label {
+    writing-mode: horizontal-tb;
+    font-size: 12px;
+  }
+
+  .spine-foot {
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .spine-progress-track {
+    display: none;
+  }
+
+  .spine-gate-link::before {
+    display: inline-block;
+    margin: 0 0 0 6px;
+    vertical-align: middle;
+  }
+
+  .kb-curtain {
+    right: 0;
+    bottom: 66px;
+    grid-template-columns: 1fr;
+  }
+
+  .curtain-preview {
+    display: none;
+  }
+
+  .curtain-sub {
+    display: none;
+  }
+}
