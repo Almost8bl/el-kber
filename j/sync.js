@@ -1,1 +1,1 @@
-window.__KB_SYNC_CFG__={"mode":"jsonbin","url":"https://api.jsonbin.io/v3/b/6b354ed120bef432c74f023e","key":"$2a$10$n6ytzrjde0T5fc1mvQmh0OPP1BqGOZUN6FPSnkRhBgC5i1HlhtIW6"};
+window.__KB_SYNC_CFG__={"mode":"supabase","url":"https://ujihskblewpzliqfdmpe.supabase.co","key":"sb_publishable_7-yorInIBtrkhjZ5w7zR6g_BG_iDdXc","bucket":"elkber-media"};
